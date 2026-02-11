@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>WhatsApp Group Panel</title>
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(to bottom,#25D366,#000000);
+color:white;
+text-align:center;
+}
+
+header{
+padding:20px;
+font-size:28px;
+font-weight:bold;
+color:yellow;
+}
+
+button{
+padding:12px 22px;
+margin:6px;
+border:none;
+border-radius:10px;
+background:#25D366;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+button:hover{background:#1ebc59}
+
+.card{
+background:#111;
+padding:20px;
+border-radius:15px;
+margin:20px auto;
+width:320px;
+box-shadow:0 0 15px #000;
+}
+
+.member{
+background:#1c1c1c;
+padding:12px;
+margin:8px;
+border-radius:10px;
+cursor:pointer;
+}
+.member:hover{background:#2a2a2a}
+
+input{
+padding:10px;
+border-radius:8px;
+border:none;
+width:80%;
+}
+
+#dashboard,#members,#uploadSection{display:none}
+
+.icon{font-size:18px;margin-right:6px}
+</style>
+</head>
+<body>
+
+<header>ANDERA UPDATES<br><span style="font-size:18px;color:white;">family group</span></header>
+
+<!-- LOGIN -->
+<div class="card" id="login">
+<h3>Admin Login</h3>
+<input id="loginNum" placeholder="Enter admin number"><br><br>
+<button onclick="login()">Login</button>
+</div>
+
+<!-- DASHBOARD -->
+<div class="card" id="dashboard">
+<h3>Admin Dashboard</h3>
+
+<button onclick="searchAction()">🔍 Search</button>
+<button onclick="videoCall()">📹 Video Call</button>
+<button onclick="audioCall()">📞 Audio Call</button>
+<br><br>
+<button onclick="openMembers()">👥 Members List</button>
+<button onclick="showUpload()">🖼️ Upload Pictures</button>
+<button onclick="downloadPage()">⬇️ Download Page</button>
+</div>
+
+<!-- MEMBERS -->
+<div class="card" id="members">
+<h3>Group Members</h3>
+<div class="member" onclick="redirectWhatsApp('0740827764')">Peshy > 0740827764</div>
+<div class="member" onclick="redirectWhatsApp('0714874255')">Devy > 0714874255</div>
+<div class="member" onclick="redirectWhatsApp('0790733364')">Florie > 0790733364</div>
+<div class="member" onclick="redirectWhatsApp('0700789752')">Judie > 0700789752</div>
+<div class="member" onclick="redirectWhatsApp('0768449821')">Manu > 0768449821</div>
+<div class="member" onclick="redirectWhatsApp('0740069476')">Metie > 0740069476</div>
+<div class="member" onclick="redirectWhatsApp('0719533648')">Lizzie > 0719533648</div>
+<div class="member" onclick="redirectWhatsApp('0712007018')">Wesonga > 0712007018</div>
+</div>
+
+<!-- UPLOAD SECTION -->
+<div class="card" id="uploadSection">
+<h3>Upload Pictures</h3>
+<input type="file" id="imageUpload" accept="image/*" multiple><br><br>
+<button onclick="uploadImages()">Upload</button>
+<div id="preview"></div>
+</div>
+
+<script>
+function login(){
+let n=document.getElementById("loginNum").value;
+if(n==='0712007018'){
+document.getElementById("login").style.display='none';
+document.getElementById("dashboard").style.display='block';
+}else{
+alert('Access denied. Admin only.');
+}
+}
+
+function openMembers(){
+document.getElementById('members').style.display='block';
+}
+
+function showUpload(){
+document.getElementById('uploadSection').style.display='block';
+}
+
+function redirectWhatsApp(number){
+let url='https://wa.me/'+number;
+window.open(url,'_blank');
+}
+
+// WhatsApp button functions
+function searchAction(){
+alert('Search triggered (implement Wix search as needed)');
+}
+function videoCall(){
+window.open('https://wa.me/0712007018?video=true','_blank');
+}
+function audioCall(){
+window.open('https://wa.me/0712007018?voice=true','_blank');
+}
+
+// Image upload preview
+function uploadImages(){
+let files=document.getElementById('imageUpload').files;
+let preview=document.getElementById('preview');
+preview.innerHTML='';
+for(let i=0;i<files.length;i++){
+let reader=new FileReader();
+reader.onload=function(e){
+let img=document.createElement('img');
+img.src=e.target.result;
+img.style.width='100px';
+img.style.margin='5px';
+preview.appendChild(img);
+}
+reader.readAsDataURL(files[i]);
+}
+alert('Images ready (Wix needs backend to save them)');
+}
+function downloadPage(){
+let content=document.documentElement.outerHTML;
+let blob=new Blob([content],{type:'text/html'});
+let a=document.createElement('a');
+a.href=URL.createObjectURL(blob);
+a.download='andera-updates.html';
+a.click();
+}
+
+</script>
+
+</body>
+</html>
